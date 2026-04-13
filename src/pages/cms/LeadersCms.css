@@ -1,0 +1,140 @@
+.cms-container {
+  max-width: 1100px;
+  margin: auto;
+  padding: 20px;
+  font-family: Arial, sans-serif;
+}
+
+.cms-container h1 {
+  text-align: center;
+  margin-bottom: 30px;
+}
+
+/* CARD */
+.cms-card {
+  background: #fff;
+  padding: 20px;
+  margin-bottom: 25px;
+  border-radius: 10px;
+  box-shadow: 0 2px 10px rgba(0,0,0,0.08);
+}
+
+.cms-card h2 {
+  margin-bottom: 15px;
+  font-size: 18px;
+  padding-left: 10px;
+}
+
+/* SUB CARD (Leader box) */
+.cms-subcard {
+  border: 1px solid #eee;
+  padding: 15px;
+  margin-bottom: 20px;
+  border-radius: 8px;
+  background: #fafafa;
+}
+
+/* IMAGE */
+.preview-img {
+  width: 120px;
+  height: 120px;
+  object-fit: cover;
+  border-radius: 8px;
+  display: block;
+  margin-bottom: 10px;
+  border: 1px solid #ddd;
+}
+
+/* INPUTS */
+input,
+select {
+  width: 100%;
+  padding: 10px;
+  margin-top: 8px;
+  margin-bottom: 10px;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+  font-size: 14px;
+}
+
+input:focus,
+select:focus {
+  outline: none;
+  border-color: #c0392b;
+}
+
+/* QUILL EDITOR FIX */
+.ql-container {
+  min-height: 100px;
+}
+
+/* BUTTONS */
+button {
+  padding: 10px 16px;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 14px;
+}
+
+/* ADD BUTTON */
+button:first-of-type {
+  background: #27ae60;
+  color: white;
+  margin-bottom: 15px;
+}
+
+button:first-of-type:hover {
+  background: #219150;
+}
+
+/* SAVE BUTTON */
+.save-btn {
+  background: #c0392b;
+  color: #fff;
+  width: 100%;
+  margin-top: 10px;
+}
+
+.save-btn:hover {
+  background: #a93226;
+}
+
+/* FILE INPUT */
+input[type="file"] {
+  border: none;
+}
+
+/* RESPONSIVE */
+@media (max-width: 768px) {
+  .preview-img {
+    width: 100px;
+    height: 100px;
+  }
+}
+
+.leader-tabs {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 15px;
+  flex-wrap: wrap;
+}
+
+
+.leader-tabs button {
+  padding: 6px 14px;
+  border: none;
+  background: #eee;
+  cursor: pointer;
+  border-radius: 6px;
+  transition: 0.2s;
+}
+
+.leader-tabs button:hover {
+  background: #ddd;
+}
+
+.leader-tabs .active {
+  background: #007bff;
+  color: #fff;
+}

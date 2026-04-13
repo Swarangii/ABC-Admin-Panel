@@ -1,0 +1,33 @@
+.cms-container {
+  padding: 30px;
+  background: #f4f7fb;
+}
+
+.cms-card {
+  background: #fff;
+  padding: 20px;
+  margin-bottom: 20px;
+  border-radius: 12px;
+}
+
+.preview-img {
+  width: 200px;
+  height: 140px;
+  object-fit: cover;
+  margin-bottom: 10px;
+}
+
+.cms-card input,
+.cms-card textarea {
+  width: 100%;
+  margin-bottom: 10px;
+  padding: 8px;
+}
+
+.save-btn {
+  background: #3aaeed;
+  color: white;
+  padding: 10px 20px;
+  border-radius: 8px;
+  border: none;
+}

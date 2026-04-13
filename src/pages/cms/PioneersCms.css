@@ -1,0 +1,57 @@
+.cms-container {
+  padding: 30px;
+  background: #f4f7fb;
+}
+
+.cms-card {
+  background: white;
+  padding: 20px;
+  margin-bottom: 20px;
+  border-radius: 12px;
+}
+
+.cms-subcard {
+  background: #f9fafb;
+  padding: 15px;
+  margin-top: 10px;
+  border-radius: 10px;
+}
+
+.preview-img {
+  width: 120px;
+  height: 120px;
+  object-fit: cover;
+  margin-bottom: 10px;
+}
+
+.cms-card input,
+.cms-card textarea {
+  width: 100%;
+  margin-bottom: 10px;
+  padding: 8px;
+}
+
+.cms-subcard button {
+  background: #3aaeed;
+  color: white;
+  border: none;
+  padding: 6px 10px;
+  border-radius: 6px;
+}
+
+.add-pioneer-btn {
+  background: #3aaeed;
+  color: white;
+  border: none;
+  padding: 6px 10px;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 14px;
+  margin-top: 12px;
+  margin-right: 4px;
+  transition: 0.2s ease;
+}
+
+.add-pioneer-btn:hover {
+  background: #2d8fca;
+}

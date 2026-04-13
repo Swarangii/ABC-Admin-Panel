@@ -1,0 +1,58 @@
+.cms-container {
+  padding: 30px;
+  background: #f4f7fb;
+}
+
+.cms-card {
+  background: white;
+  padding: 20px;
+  margin-bottom: 20px;
+  border-radius: 12px;
+}
+
+.cms-subcard {
+  background: #f9fafb;
+  padding: 10px;
+  margin-top: 10px;
+  border-radius: 8px;
+}
+
+.cms-card input,
+.cms-card textarea {
+  width: 100%;
+  margin-bottom: 10px;
+  padding: 8px;
+  border: 1px solid #ddd;
+}
+
+.save-btn {
+  background: #3aaeed;
+  color: white;
+  padding: 10px 20px;
+  border: none;
+  border-radius: 8px;
+}
+
+
+.preview-img {
+  width: 140px;
+  height: 100px;
+  object-fit: cover;
+  border-radius: 8px;
+  margin-bottom: 10px;
+  border: 1px solid #ddd;
+}
+
+.cms-card input[type="file"] {
+  margin-bottom: 10px;
+}
+
+.cms-subcard {
+  margin-top: 12px;
+}
+
+
+.cms-card h2 {
+  font-weight: 600;
+  margin-bottom: 10px;
+}

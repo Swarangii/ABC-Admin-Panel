@@ -1,0 +1,84 @@
+.cms-container {
+  padding: 30px;
+  background: #f4f7fb;
+  min-height: 100vh;
+}
+
+.cms-container h1 {
+  font-size: 26px;
+  margin-bottom: 20px;
+}
+
+/* CARD */
+.cms-card {
+  background: white;
+  padding: 20px;
+  margin-bottom: 20px;
+  border-radius: 14px;
+  box-shadow: 0 6px 20px rgba(0,0,0,0.08);
+}
+
+.cms-card h2 {
+  margin-bottom: 15px;
+  font-size: 18px;
+}
+
+/* INPUT */
+.cms-card input,
+.cms-card textarea {
+  width: 100%;
+  margin-bottom: 12px;
+  padding: 10px;
+  border-radius: 8px;
+  border: 1px solid #ddd;
+  font-size: 14px;
+}
+
+/* SUB CARD */
+.cms-subcard {
+  background: #f9fafb;
+  padding: 15px;
+  margin-bottom: 10px;
+  border-radius: 10px;
+}
+
+/* SAVE BUTTON */
+.save-btn {
+  padding: 12px 20px;
+  background: #3aaeed;
+  border: none;
+  color: white;
+  border-radius: 10px;
+  cursor: pointer;
+  font-weight: 600;
+}
+
+.save-btn:hover {
+  background: #1d7fc4;
+}
+
+.preview-img {
+  width: 120px;
+  height: 120px;
+  object-fit: cover;
+  border-radius: 10px;
+  margin-bottom: 10px;
+}
+
+
+.cms-card {
+  margin-bottom: 20px;
+}
+
+.cms-subcard {
+  border: 1px solid #eee;
+  padding: 12px;
+  margin-top: 10px;
+  border-radius: 10px;
+  background: #fafafa;
+}
+
+.cms-card h2 {
+  margin-bottom: 10px;
+  font-size: 18px;
+}

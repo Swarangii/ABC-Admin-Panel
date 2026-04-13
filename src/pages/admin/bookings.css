@@ -1,0 +1,188 @@
+.container {
+  padding: 25px;
+  background: #f5f7fa;
+  min-height: 100vh;
+}
+
+/* Controls */
+.controls {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 20px;
+}
+
+.controls input,
+.controls select {
+  padding: 8px;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+}
+
+/* List */
+.list {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+/* Card */
+.card {
+  display: flex;
+  justify-content: space-between;
+  background: #fff;
+  padding: 15px;
+  border-radius: 10px;
+  box-shadow: 0 3px 10px rgba(0,0,0,0.08);
+  transition: 0.2s;
+}
+
+.card:hover {
+  transform: translateY(-3px);
+}
+
+/* Left */
+.card-left h3 {
+  margin: 0;
+}
+
+.card-left p {
+  margin: 3px 0;
+  color: #555;
+}
+
+/* Right */
+.card-right {
+  text-align: right;
+}
+
+.card-right p {
+  margin: 5px 0;
+}
+
+/* Badge */
+.badge {
+  background: #3498db;
+  color: #fff;
+  padding: 5px 10px;
+  border-radius: 6px;
+  font-size: 12px;
+}
+
+/* Button */
+.card-right button {
+  margin-top: 8px;
+  background: #e74c3c;
+  color: #fff;
+  border: none;
+  padding: 6px 10px;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.card-right button:hover {
+  background: #c0392b;
+}
+
+/* States */
+.loading {
+  text-align: center;
+}
+
+.empty {
+  text-align: center;
+  color: gray;
+}
+.container {
+  padding: 20px;
+  background: #f4f6f9;
+}
+
+/* Controls */
+.controls {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 20px;
+}
+
+.controls input,
+.controls select {
+  padding: 8px;
+  border-radius: 6px;
+  border: 1px solid #ccc;
+}
+
+/* List */
+.list {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+/* Card */
+.card {
+  display: flex;
+  justify-content: space-between;
+  background: white;
+  padding: 15px;
+  border-radius: 10px;
+  box-shadow: 0 3px 10px rgba(0,0,0,0.08);
+}
+
+/* Left */
+.left h3 {
+  margin: 0 0 5px;
+}
+
+.left p {
+  margin: 3px 0;
+}
+
+/* Right */
+.right {
+  text-align: right;
+}
+
+.right p {
+  margin: 5px 0;
+}
+
+/* Status */
+.status {
+  background: green;
+  color: white;
+  padding: 5px 10px;
+  border-radius: 6px;
+  font-size: 12px;
+}
+
+/* Pagination */
+.pagination {
+  margin-top: 20px;
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.pagination button {
+  padding: 6px 12px;
+  border: none;
+  background: #ddd;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.pagination button:hover {
+  background: #bbb;
+}
+
+.pagination button.active {
+  background: #3498db;
+  color: white;
+}
+
+.pagination button:disabled {
+  background: #eee;
+  cursor: not-allowed;
+}
