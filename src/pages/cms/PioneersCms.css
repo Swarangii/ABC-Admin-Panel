@@ -1,57 +1,447 @@
-.cms-container {
-  padding: 30px;
-  background: #f4f7fb;
+/* BASE CONTAINER */
+.pioneers-cms-container {
+  padding: 40px;
+  background: #f0f4f8; 
+  min-height: 100vh;
+  font-family: 'Inter', system-ui, -apple-system, sans-serif;
+  color: #334155;
+  max-width: 1200px;
+  margin: 0 auto;
 }
 
-.cms-card {
-  background: white;
-  padding: 20px;
+/* LOADING STATE */
+.pioneers-loading-state {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 50vh;
+  font-size: 18px;
+  font-weight: 600;
+  color: #64748b;
+}
+
+/* HEADER BAR */
+.pioneers-cms-header-bar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 30px;
+  padding-bottom: 20px;
+  border-bottom: 2px solid #e2e8f0;
+}
+
+.pioneers-cms-header-bar h1 {
+  font-size: 28px;
+  font-weight: 700;
+  color: #0f172a;
+  margin: 0;
+}
+
+/* CARDS */
+.pioneers-cms-card {
+  background: #ffffff;
+  padding: 30px;
+  margin-bottom: 30px;
+  border-radius: 16px;
+  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05), 0 2px 4px -1px rgba(0, 0, 0, 0.03);
+  border: 1px solid #f1f5f9;
+  transition: box-shadow 0.3s ease;
+}
+
+.pioneers-cms-card:hover {
+  box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.08), 0 4px 6px -2px rgba(0, 0, 0, 0.04);
+}
+
+/* CARD HEADINGS & TOOLTIP */
+.pioneers-card-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  /* margin-bottom: 24px; */
+  /* padding-bottom: 16px; */
+  /* border-bottom: 1px solid #e2e8f0; */
+}
+
+.pioneers-card-heading h2 {
+  font-size: 20px;
+  font-weight: 600;
+  color: #1e293b;
+  margin: 0;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.pioneers-card-heading h2::before {
+  content: '';
+  display: inline-block;
+  width: 6px;
+  height: 20px;
+  background: #3b82f6; 
+  border-radius: 4px;
+}
+
+.pioneers-info-wrapper {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.pioneers-info-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 26px;
+  height: 26px;
+  background-color: #f1f5f9;
+  color: #64748b;
+  border-radius: 50%;
+  font-size: 14px;
+  font-style: italic;
+  font-weight: 700;
+  font-family: serif; 
+  cursor: help;
+  transition: all 0.2s ease;
+  border: 1px solid #cbd5e1;
+}
+
+.pioneers-info-wrapper:hover .pioneers-info-icon {
+  background-color: #3b82f6;
+  color: #ffffff;
+  border-color: #3b82f6;
+}
+
+.pioneers-tooltip-text {
+  position: absolute;
+  right: 0;
+  top: 140%;
+  background-color: #1e293b;
+  color: #f8fafc;
+  padding: 8px 14px;
+  border-radius: 8px;
+  font-size: 13px;
+  font-weight: 500;
+  white-space: nowrap;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(-5px);
+  transition: all 0.2s ease;
+  z-index: 10;
+}
+
+.pioneers-tooltip-text::after {
+  content: '';
+  position: absolute;
+  top: -4px;
+  right: 10px;
+  width: 10px;
+  height: 10px;
+  background-color: #1e293b;
+  transform: rotate(45deg);
+}
+
+.pioneers-info-wrapper:hover .pioneers-tooltip-text {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0);
+}
+
+/* SUB CARDS (Arrays) */
+.pioneers-cms-subcard {
+  background: #f8fafc;
+  padding: 24px;
   margin-bottom: 20px;
   border-radius: 12px;
+  border: 1px solid #e2e8f0;
 }
 
-.cms-subcard {
-  background: #f9fafb;
-  padding: 15px;
-  margin-top: 10px;
-  border-radius: 10px;
-}
-
-.preview-img {
-  width: 120px;
-  height: 120px;
-  object-fit: cover;
-  margin-bottom: 10px;
-}
-
-.cms-card input,
-.cms-card textarea {
-  width: 100%;
-  margin-bottom: 10px;
-  padding: 8px;
-}
-
-.cms-subcard button {
-  background: #3aaeed;
-  color: white;
-  border: none;
-  padding: 6px 10px;
-  border-radius: 6px;
-}
-
-.add-pioneer-btn {
-  background: #3aaeed;
-  color: white;
-  border: none;
-  padding: 6px 10px;
-  border-radius: 6px;
-  cursor: pointer;
+.pioneers-subcard-title {
   font-size: 14px;
-  margin-top: 12px;
-  margin-right: 4px;
-  transition: 0.2s ease;
+  font-weight: 700;
+  color: #475569;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  margin-bottom: 20px;
+  padding-bottom: 8px;
+  border-bottom: 1px dashed #cbd5e1;
 }
 
-.add-pioneer-btn:hover {
-  background: #2d8fca;
+/* FORM GROUPS & LABELS */
+.pioneers-input-group {
+  margin-bottom: 24px;
+}
+
+.pioneers-grid-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+}
+
+.pioneers-field-label {
+  display: block;
+  font-size: 13px;
+  font-weight: 600;
+  color: #475569;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  margin-bottom: 8px;
+}
+
+/* OVERRIDING REACT-QUILL */
+.quill {
+  background: #ffffff;
+}
+
+.quill .ql-toolbar {
+  border-top-left-radius: 8px;
+  border-top-right-radius: 8px;
+  border-color: #cbd5e1 !important;
+  background: #f1f5f9;
+}
+
+.quill .ql-container {
+  border-bottom-left-radius: 8px;
+  border-bottom-right-radius: 8px;
+  border-color: #cbd5e1 !important;
+  min-height: 100px;
+  font-size: 15px;
+  font-family: inherit;
+}
+
+/* MEDIA UPLOAD WRAPPER */
+.pioneers-media-upload-wrapper {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  background: #f8fafc;
+  padding: 16px;
+  border-radius: 8px;
+  border: 1px dashed #cbd5e1;
+}
+
+.pioneers-preview-img {
+  width: 140px;
+  height: 100px;
+  object-fit: cover;
+  border-radius: 8px;
+  box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+  background: #e2e8f0;
+}
+
+.pioneers-profile-preview {
+  width: 100px;
+  border-radius: 50%;
+}
+
+.pioneers-file-input {
+  flex: 1;
+  font-size: 14px;
+  color: #475569;
+  cursor: pointer;
+}
+
+.pioneers-file-input::file-selector-button {
+  padding: 8px 16px;
+  border-radius: 6px;
+  border: none;
+  background: #e2e8f0;
+  color: #334155;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background 0.2s;
+  margin-right: 12px;
+}
+
+.pioneers-file-input::file-selector-button:hover {
+  background: #cbd5e1;
+}
+
+/* ACTION ROWS & BUTTONS */
+.pioneers-action-row {
+  margin-top: 16px;
+  display: flex;
+  justify-content: flex-end;
+}
+
+.pioneers-select-btn {
+  padding: 8px 16px;
+  background: #f1f5f9;
+  color: #475569;
+  border: 1px solid #cbd5e1;
+  border-radius: 6px;
+  font-weight: 600;
+  font-size: 13px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.pioneers-select-btn:hover {
+  background: #e2e8f0;
+}
+
+.pioneers-select-btn.active {
+  background: #eff6ff;
+  color: #2563eb;
+  border-color: #bfdbfe;
+}
+
+.pioneers-save-btn {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 12px 24px;
+  background: linear-gradient(135deg, #3b82f6 0%, #2563eb 100%);
+  border: none;
+  color: white;
+  border-radius: 8px;
+  cursor: pointer;
+  font-weight: 600;
+  font-size: 15px;
+  box-shadow: 0 4px 10px rgba(37, 99, 235, 0.2);
+  transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.pioneers-save-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 15px rgba(37, 99, 235, 0.35);
+  background: linear-gradient(135deg, #2563eb 0%, #1d4ed8 100%);
+}
+
+.pioneers-save-btn:active {
+  transform: translateY(0);
+  box-shadow: 0 2px 4px rgba(37, 99, 235, 0.2);
+}
+
+.pioneers-save-btn.pioneers-large {
+  width: auto;
+  justify-content: center;
+  padding: 16px;
+  font-size: 16px;
+}
+
+.pioneers-add-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  width: auto;
+  background: #ecfdf5;
+  color: #10b981;
+  border: 1px dashed #34d399;
+  padding: 16px;
+  border-radius: 12px;
+  font-size: 15px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.2s;
+  margin-top: 10px;
+}
+
+.pioneers-add-btn:hover {
+  background: #10b981;
+  color: #ffffff;
+  border-color: #10b981;
+  box-shadow: 0 4px 12px rgba(16, 185, 129, 0.2);
+}
+
+.pioneers-add-btn:active {
+  transform: scale(0.98);
+}
+
+.pioneers-cms-footer-bar {
+  margin-top: 40px;
+  padding-top: 20px;
+  border-top: 2px solid #e2e8f0;
+}
+
+@media (max-width: 768px) {
+  .pioneers-grid-row {
+    grid-template-columns: 1fr;
+    gap: 0;
+  }
+}
+
+/* ==================================================== */
+/* --- NEW ACCORDION FUNCTIONALITY STYLES ADDED BELOW --- */
+/* ==================================================== */
+
+/* Accordion Header Interaction */
+.pioneers-accordion-header {
+  cursor: pointer;
+  user-select: none;
+  transition: opacity 0.2s ease;
+}
+
+.pioneers-accordion-header:hover h2 {
+  color: #3b82f6;
+}
+
+/* Base Icon Styling */
+.pioneers-accordion-icon {
+  margin-right: 12px;
+  font-size: 14px;
+  transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1), color 0.2s;
+  color: #64748b;
+}
+
+/* Hover rotation (Wagging effect) */
+.pioneers-cms-card:not(.active) .pioneers-accordion-header:hover .pioneers-accordion-icon,
+.pioneers-cms-subcard:not(.active) .pioneers-accordion-header:hover .pioneers-accordion-icon {
+  transform: rotate(30deg);
+  color: #3b82f6;
+}
+
+/* Active State Rotation (90deg pointing down) */
+.pioneers-cms-card.active > .pioneers-accordion-header .pioneers-accordion-icon,
+.pioneers-cms-subcard.active > .pioneers-accordion-header .pioneers-accordion-icon {
+  transform: rotate(90deg);
+  color: #3b82f6;
+}
+
+/* Subcard Title modifications for seamless nested accordions */
+.pioneers-accordion-header .pioneers-subcard-title {
+  display: flex;
+  align-items: center;
+  margin-bottom: 0;
+  border-bottom: none;
+  padding-bottom: 0;
+  transition: color 0.2s ease;
+}
+
+/* Re-apply spacing and border ONLY when the subcard accordion is open */
+.pioneers-cms-subcard.active .pioneers-subcard-title {
+  margin-bottom: 20px;
+  padding-bottom: 8px;
+  border-bottom: 1px dashed #cbd5e1;
+}
+
+/* Content Hiding/Showing with Animations */
+.pioneers-accordion-content {
+  display: none;
+  animation: pioneersFadeInAccordion 0.3s ease-in-out;
+}
+
+.pioneers-accordion-content.open {
+  display: block;
+}
+
+@keyframes pioneersFadeInAccordion {
+  from { 
+    opacity: 0; 
+    transform: translateY(-8px); 
+  }
+  to { 
+    opacity: 1; 
+    transform: translateY(0); 
+  }
+}
+
+/* Remove default bottom margins on active card headers to bring content closer */
+.pioneers-cms-card.active .pioneers-card-heading {
+  border-bottom-color: transparent;
+  padding-bottom: 16px;
+  margin-bottom: 24px;
+  
 }

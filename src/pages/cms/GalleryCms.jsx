@@ -206,10 +206,10 @@
 //     </div>
 //   );
 // }
-
 import { useState, useEffect } from "react";
 import api from "../../services/api";
 import "./GalleryCms.css";
+import Swal from "sweetalert2";
 
 export default function GalleryCms() {
   const [data, setData] = useState(null);
@@ -235,93 +235,135 @@ export default function GalleryCms() {
   };
 
   const removeItem = async (index) => {
-    const confirmDelete = window.confirm("Delete this gallery item? This action cannot be undone.");
-    if (!confirmDelete) return;
+    const result = await Swal.fire({
+      title: "Are you sure?",
+      text: "Delete this gallery item? This action cannot be undone.",
+      icon: "warning",
+      showCancelButton: true,
+      confirmButtonText: "Yes, delete it!",
+      cancelButtonText: "Cancel",
+    });
+
+    if (!result.isConfirmed) return;
 
     try {
       await api.delete(`/api/admin/cms/gallery/delete-image/${index}`);
       fetchGallery();
+      Swal.fire("Deleted!", "Item has been removed.", "success");
     } catch (err) {
       console.error("Delete failed", err);
       setError("Unable to remove item. Please try again.");
+      Swal.fire("Error!", "Failed to delete item.", "error");
     }
   };
 
-  if (loading) return <p>Loading Gallery...</p>;
-  if (error) return <p>{error}</p>;
-  if (!data) return <p>No Gallery Data Found.</p>;
+  if (loading) return <div className="gallery-status-msg">Loading Gallery...</div>;
+  if (error) return <div className="gallery-status-msg gallery-error">{error}</div>;
+  if (!data) return <div className="gallery-status-msg">No Gallery Data Found.</div>;
 
   const baseUrl = import.meta.env.VITE_API_BASE_URL || "";
 
   return (
-    <div className="cms-container">
-      <div className="cms-card">
-        <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-          <div>
-            <h1>Manage Gallery</h1>
-            <p><b>{data.title}</b></p>
-          </div>
-          <button type="button" onClick={fetchGallery}>Refresh</button>
-        </div>
-
-        <p><b>Category:</b> {data.category || "—"} | <b>Year:</b> {data.year || "—"}</p>
-        <p><b>Gallery Type:</b> {data.type === 'image' ? '📷 Image Collection' : data.type === 'video' ? '🎬 Video Collection' : 'Mixed'}</p>
-        <p><b>Total Items:</b> {data.items?.length || 0}</p>
+    <div className="gallery-wrapper">
+      
+      {/* --- HEADER SECTION --- */}
+      <div className="gallery-header-section">
+        <h1 className="gallery-page-title">Gallery</h1>
       </div>
 
-      <div className="items-grid">
+      <div className="gallery-card gallery-glass gallery-main-header">
+        <div className="gallery-header-flex">
+          <div>
+            <h2 className="gallery-section-title">Overview: {data.title}</h2>
+          </div>
+          <button type="button" className="gallery-btn-primary" onClick={fetchGallery}>
+            <span className="gallery-icon"></span> Refresh Data
+          </button>
+        </div>
+
+        <div className="gallery-badges-container">
+          <span className="gallery-badge gallery-badge-blue">
+             Category: {data.category || "—"}
+          </span>
+          <span className="gallery-badge gallery-badge-purple">
+             Year: {data.year || "—"}
+          </span>
+          <span className="gallery-badge gallery-badge-orange">
+            {data.type === "image" ? " Image Collection" : data.type === "video" ? " Video Collection" : " Mixed Collection"}
+          </span>
+          <span className="gallery-badge gallery-badge-green">
+             Total Items: {data.items?.length || 0}
+          </span>
+        </div>
+      </div>
+
+      {/* --- GALLERY ITEMS SECTION --- */}
+      <div className="gallery-header-section gallery-mt-40">
+        <h2 className="gallery-section-title">Gallery Items</h2>
+      </div>
+
+      <div className="gallery-items-grid">
         {data.items?.map((item, idx) => (
-          <div key={item._id || idx} className="cms-card">
-            <div className="item-actions">
-              <h3>{item.title || `Item ${idx + 1}`}</h3>
-              <button type="button" className="remove-button" onClick={() => removeItem(idx)}>
-                Remove Item
+          <div key={item._id || idx} className="gallery-card gallery-glass gallery-item-card">
+            
+            <div className="gallery-item-header">
+              <h3 className="gallery-item-title">{item.title || `Untitled Item ${idx + 1}`}</h3>
+              <button 
+                type="button" 
+                className="gallery-btn-danger" 
+                onClick={() => removeItem(idx)}
+              >
+                 Remove
               </button>
             </div>
 
-            <div style={{ display: 'flex', gap: '20px', flexWrap: 'wrap' }}>
-              <img
-                src={item.thumbnail ? `${baseUrl}/uploads/images/${item.thumbnail}` : "https://via.placeholder.com/180x120?text=No+Thumbnail"}
-                className="preview-img"
-                alt={item.title || "thumbnail"}
-              />
-              <div>
-                <p><b>Type:</b> {item.type}</p>
-                <p><b>Date:</b> {item.date || "—"}</p>
+            <div className="gallery-item-body">
+              <div className="gallery-image-wrapper">
+                <img
+                  src={item.thumbnail ? `${baseUrl}/uploads/images/${item.thumbnail}` : "https://via.placeholder.com/300x200?text=No+Thumbnail"}
+                  className="gallery-preview-img"
+                  alt={item.title || "thumbnail"}
+                />
+                <span className="gallery-floating-badge">
+                  {item.type === 'video' ? ' Video' : ' Image'}
+                </span>
+              </div>
+              
+              <div className="gallery-item-details">
+                <div className="gallery-detail-row">
+                  <span className="gallery-detail-label">Date Added:</span>
+                  <span className="gallery-detail-value">{item.date || "Unknown"}</span>
+                </div>
+                
                 {item.type === 'video' ? (
-                  <p><b>Embed URL:</b> <a href={item.embaddedUrl} target="_blank" rel="noreferrer">Open</a></p>
+                  <div className="gallery-detail-row">
+                    <span className="gallery-detail-label">Media Link:</span>
+                    <a href={item.embaddedUrl} target="_blank" rel="noreferrer" className="gallery-link">
+                      Watch Video ↗
+                    </a>
+                  </div>
                 ) : (
-                  <p><b>Images:</b> {item.images?.length || 0}</p>
+                  <div className="gallery-detail-row">
+                    <span className="gallery-detail-label">Sub-images:</span>
+                    <span className="gallery-detail-value">{item.images?.length || 0} files</span>
+                  </div>
                 )}
               </div>
             </div>
 
-            {item.type === 'video' && item.embaddedUrl && (
-              <div className="cms-subcard">
-                <iframe
-                  title={`video-${idx}`}
-                  src={item.embaddedUrl}
-                  width="100%"
-                  height="250"
-                  frameBorder="0"
-                  allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-                  allowFullScreen
-                />
-              </div>
-            )}
-
+            {/* Sub-Images Collection Render */}
             {item.type === 'image' && item.images?.length > 0 && (
-              <div className="cms-subcard">
-                <h4>Collection Images</h4>
-                <div style={{ display: 'flex', overflowX: 'auto', gap: '10px', paddingTop: 10 }}>
+              <div className="gallery-subcard gallery-glass-inner">
+                <h4 className="gallery-subcard-title"> Collection Images</h4>
+                <div className="gallery-subimages-scroll">
                   {item.images.map((img) => (
-                    <div key={img._id || img.url}>
+                    <div key={img._id || img.url} className="gallery-subimage-item">
                       <img
                         src={img.url ? `${baseUrl}/uploads/images/${img.url}` : "https://via.placeholder.com/100"}
-                        style={{ width: '100px', borderRadius: '4px' }}
+                        className="gallery-sub-img"
                         alt={img.altText || "gallery image"}
                       />
-                      <p style={{ fontSize: '10px' }}>{img.caption || "No caption"}</p>
+                      <p className="gallery-subimage-caption">{img.caption || "No caption"}</p>
                     </div>
                   ))}
                 </div>

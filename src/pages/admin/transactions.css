@@ -1,83 +1,416 @@
-.container {
-  padding: 20px;
-  background: #f4f6f9;
+/* Container & Theme */
+.tn-list-wrapper {
+  padding: 40px;
+  background-color: #f0fbff; 
+  min-height: 100vh;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  color: #333;
 }
 
-/* Controls */
-.controls {
+/* Header & Button */
+.tn-list-header {
   display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 30px;
+  color: rgb(36, 36, 36);
+}
+
+.tn-list-title {
+  margin: 0;
+  font-size: 26px;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
   gap: 10px;
-  margin-bottom: 20px;
 }
 
-.controls input,
-.controls select {
+.tn-list-btn-blue {
+  background: #ffffff;
+  color: #0088ce;
+  border: 2px solid #ffffff;
+  padding: 10px 20px;
+  border-radius: 8px;
+  font-weight: bold;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  transition: all 0.3s ease;
+  box-shadow: 0 4px 6px rgba(0, 136, 206, 0.1);
+}
+
+.tn-list-btn-blue:hover:not(:disabled) {
+  background: #e6f3ff;
+  color: #006bb3;
+}
+
+.tn-list-btn-blue:disabled {
+  background: #cccccc;
+  border-color: #cccccc;
+  color: #666;
+  cursor: not-allowed;
+  box-shadow: none;
+}
+
+/* Floating Label Controls */
+.tn-list-controls-container {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 20px;
+  background: #ffffff;
+  padding: 25px 20px 20px 20px;
+  border-radius: 16px;
+  margin-bottom: 30px;
+  box-shadow: 0 4px 15px rgba(0,0,0,0.06);
+}
+
+.tn-list-field-group {
+  position: relative;
+  flex: 1;
+  min-width: 200px;
+}
+
+.tn-list-field-group label {
+  position: absolute;
+  top: -10px;
+  left: 15px;
+  background: #ffffff;
+  padding: 0 6px;
+  font-size: 13px;
+  font-weight: 500;
+  color: #555;
+  z-index: 2;
+  border-radius: 4px;
+}
+
+.tn-list-input-container {
+  position: relative;
+  transition: all 0.2s ease;
+}
+
+.tn-list-input-container input,
+.tn-list-input-container select {
+  width: 100%;
+  padding: 14px 40px 14px 16px;
+  border: 1.5px solid #e5e7eb;
+  border-radius: 12px;
+  background: transparent;
+  font-size: 15px;
+  color: #333;
+  outline: none;
+  appearance: none;
+  transition: border-color 0.2s;
+  cursor: pointer;
+}
+
+.tn-list-input-container input:focus,
+.tn-list-input-container select:focus {
+  border-color: #0088ce;
+  box-shadow: 0 0 0 3px rgba(0, 136, 206, 0.15);
+  background: #ffffff;
+}
+
+.tn-list-input-container:focus-within {
+  transform: translateY(-1px);
+}
+
+.tn-list-field-icon {
+  position: absolute;
+  right: 16px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: #9ca3af;
+  pointer-events: none;
+}
+
+/* Custom Dropdown UI */
+.tn-list-dropdown-wrapper {
+  position: relative;
+}
+
+.tn-list-custom-select {
+  padding: 14px 40px 14px 16px;
+  border: 1.5px solid #e5e7eb;
+  border-radius: 12px;
+  background: #ffffff;
+  cursor: pointer;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 15px;
+  font-weight: 500;
+  color: #374151;
+  transition: all 0.25s ease;
+}
+
+.tn-list-custom-select:hover {
+  border-color: #0088ce;
+  background: #f8fbff;
+}
+
+.tn-list-dropdown {
+  position: absolute;
+  top: 110%;
+  left: 0;
+  width: 100%;
+  background: white;
+  border-radius: 14px;
+  box-shadow: 0 10px 25px rgba(0,0,0,0.12);
   padding: 8px;
-  border-radius: 6px;
-  border: 1px solid #ccc;
+  display: none;
+  z-index: 99999;
 }
 
-/* List */
-.list {
+.tn-list-dropdown.open {
+  display: block;
+}
+
+.tn-list-option {
+  padding: 12px;
+  border-radius: 10px;
+  cursor: pointer;
+  margin: 2px 0;
+  font-size: 14px;
+  color: #374151;
+  transition: background 0.2s;
+}
+
+.tn-list-option:hover {
+  background: #f1f5f9;
+}
+
+.tn-list-option.active {
+  background: #0088ce;
+  color: white;
+  font-weight: 600;
+}
+
+/* Status Messages */
+.tn-list-status-msg {
+  text-align: center;
+  color: #375b6d;
+  font-size: 18px;
+  padding: 40px;
+}
+
+/* List Grid */
+.tn-list-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(400px, 1fr));
+  gap: 24px;
+}
+
+/* 💳 Credit Card Layout */
+.tn-list-cc-card {
+  background: linear-gradient(135deg, #ffffff 0%, #f8fbfd 100%);
+  border: 1px solid #e0eff5;
+  border-radius: 20px;
+  position: relative;
+  overflow: hidden;
+  box-shadow: 0 8px 20px rgba(0, 136, 206, 0.08);
+  transition: transform 0.2s, box-shadow 0.2s;
   display: flex;
   flex-direction: column;
+}
+
+.tn-list-cc-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 12px 30px rgba(0, 136, 206, 0.15);
+}
+
+/* CC Top */
+.tn-list-cc-top {
+  padding: 24px 24px 10px 24px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.tn-list-cc-chip {
+  display: flex;
+  align-items: center;
   gap: 15px;
 }
 
-/* Card */
-.card {
-  display: flex;
-  justify-content: space-between;
-  background: #fff;
-  padding: 15px;
-  border-radius: 10px;
-  box-shadow: 0 3px 10px rgba(0,0,0,0.08);
+.tn-list-cc-chip i.fa-microchip {
+  font-size: 32px;
+  color: #d1d5db;
 }
 
-/* Left */
-.left p {
-  margin: 3px 0;
-}
-
-/* Right */
-.right {
-  text-align: right;
-}
-
-.right p {
-  margin: 5px 0;
-}
-
-/* Status */
-.status {
-  background: #27ae60;
-  color: white;
-  padding: 5px 10px;
+.tn-list-cc-mode {
+  background: #f0fdf4;
+  color: #166534;
+  padding: 4px 10px;
   border-radius: 6px;
   font-size: 12px;
+  font-weight: 700;
+  text-transform: uppercase;
+  border: 1px solid #bbf7d0;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.tn-list-badge {
+  padding: 6px 14px;
+  border-radius: 20px;
+  font-size: 12px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.tn-list-badge.success { background: #dcfce7; color: #166534; }
+.tn-list-badge.failed { background: #fee2e2; color: #991b1b; }
+.tn-list-badge.pending { background: #fef9c3; color: #854d0e; }
+.tn-list-badge.initiated{background: #fef9c3; color: #854d0e;}
+
+/* CC Middle */
+.tn-list-cc-middle {
+  padding: 10px 24px;
+}
+
+.tn-list-cc-label {
+  margin: 0;
+  font-size: 11px;
+  color: #9ca3af;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  font-weight: 600;
+}
+
+.tn-list-cc-number {
+  margin: 5px 0 0 0;
+  font-size: 13px;
+  letter-spacing: 2px;
+  color: #111827;
+  /* font-family: 'Courier New', Courier, monospace; */
+  font-weight: 600;
+}
+
+/* CC Bottom */
+.tn-list-cc-bottom {
+  padding: 15px 24px 20px 24px;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+}
+
+.tn-list-cc-info-block {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.tn-list-text-right {
+  text-align: right;
+  align-items: flex-end;
+}
+
+.tn-list-cc-value {
+  margin: 0;
+  font-size: 16px;
+  font-weight: 600;
+  color: #374151;
+  text-transform: uppercase;
+}
+
+.tn-list-cc-amount {
+  margin: 0;
+  font-size: 20px;
+  font-weight: 700;
+  color: #19272d;
+}
+
+.tn-list-cc-subvalue {
+  margin: 0;
+  font-size: 13px;
+  color: #6b7280;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+/* CC Footer (Receipt details) */
+.tn-list-cc-footer {
+  background: #f8fafc;
+  padding: 15px 24px;
+  border-top: 1px dashed #cbd5e1;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.tn-list-cc-footer-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 13px;
+  color: #4b5563;
+}
+
+.tn-list-cc-footer-item i {
+  color: #9ca3af;
+  width: 16px;
+  text-align: center;
 }
 
 /* Pagination */
-.pagination {
-  margin-top: 20px;
+.tn-list-pagination {
+  margin-top: 40px;
   display: flex;
   justify-content: center;
   gap: 8px;
 }
 
-.pagination button {
-  padding: 6px 12px;
-  border: none;
-  background: #ddd;
-  border-radius: 6px;
+.tn-list-pagination button {
+  padding: 8px 16px;
+  background: white;
+  color: #375b6d;
+  border: 1px solid #cae7f6;
+  border-radius: 8px;
   cursor: pointer;
+  font-weight: 600;
+  transition: 0.2s;
+  display: flex;
+  align-items: center;
+  gap: 6px;
 }
 
-.pagination button.active {
-  background: #3498db;
+.tn-list-pagination button:hover:not(:disabled) {
+  background: #e6f3ff;
+  color: #0088ce;
+}
+
+.tn-list-pagination button.tn-list-active-page {
+  background: #0088ce;
   color: white;
+  border-color: #0088ce;
 }
 
-.pagination button:disabled {
-  background: #eee;
+.tn-list-pagination button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+  background: transparent;
+  border-color: transparent;
+}
+
+/* Responsive */
+@media (max-width: 600px) {
+  .tn-list-grid {
+    grid-template-columns: 1fr;
+  }
+  .tn-list-cc-number {
+    font-size: 18px;
+  }
+  .tn-list-cc-bottom {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 15px;
+  }
+  .tn-list-text-right {
+    text-align: left;
+    align-items: flex-start;
+  }
 }

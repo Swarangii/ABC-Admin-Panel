@@ -17,7 +17,7 @@ export const getImageUrl = (path) => {
 };
 
 
-const BASE_URL = "http://192.168.1.72:5002";
+const BASE_URL = import.meta.env.VITE_IMAGE_BASE_URL;
 
 export const fixImageUrls = (data) => {
   if (!data) return data;

@@ -1,12 +1,10 @@
-
-
-
 import React, { useState, useEffect } from "react";
 import ReactQuill from "react-quill";
 import "react-quill/dist/quill.snow.css";
 import "./LeadersCms.css";
-import api from "../../services/api"; // Keep your existing api import
+import api from "../../services/api";
 import { toast } from "react-toastify";
+import Swal from "sweetalert2";
 
 const getImageUrl = (path) => {
   if (!path) return "";
@@ -43,9 +41,11 @@ export default function LeadersCms() {
   const [previews, setPreviews] = useState({});
   const [isLoading, setIsLoading] = useState(false);
   const [changedData, setChangedData] = useState({});
-
   const [search, setSearch] = useState("");
-const [activeTab, setActiveTab] = useState("ALL");
+  const [activeTab, setActiveTab] = useState("ALL");
+  
+  // Accordion State: Default active is the first card ('hero')
+  const [activeCard, setActiveCard] = useState("hero");
 
   useEffect(() => {
     fetchData();
@@ -103,83 +103,64 @@ const [activeTab, setActiveTab] = useState("ALL");
       ...prev,
       leaders: [
         ...prev.leaders,
-        {
-          name: "",
-          designation: "",
-          category: "MEMBER",
-          image: "",
-          desc: ""
-        }
+        { name: "", designation: "", category: "MEMBER", image: "", desc: "" }
       ]
     }));
   };
 
-const removeLeader = async (index) => {
-  const leader = data.leaders[index];
-  const leaderId = leader?._id || leader?.id;
+  const removeLeader = async (index) => {
+    const leader = data.leaders[index];
+    const leaderId = leader?._id || leader?.id;
 
-  // Confirmation pucho taaki galti se delete na ho
-  if (!window.confirm("Are you sure you want to delete this leader?")) return;
-
-  try {
-    // 1. Agar DB mein hai toh API hit karo
-    if (leaderId) {
-      setIsLoading(true);
-      await api.delete(`/api/admin/cms/leaders/${leaderId}`);
-    }
-
-    // 2. State se remove karo (using filter is safer than splice)
-    const updatedLeaders = data.leaders.filter((_, i) => i !== index);
-    
-    setData((prev) => ({
-      ...prev,
-      leaders: updatedLeaders
-    }));
-
-    // 3. ChangedData se bhi uska index clear karna padega
-    setChangedData((prev) => {
-      if (!prev.leaders) return prev;
-      const newChangedLeaders = [...prev.leaders];
-      newChangedLeaders.splice(index, 1);
-      return { ...prev, leaders: newChangedLeaders };
+    const result = await Swal.fire({
+      title: "Are you sure?",
+      text: "You want to delete this leader?",
+      icon: "warning",
+      showCancelButton: true,
+      confirmButtonText: "Yes, delete it!",
+      cancelButtonText: "Cancel",
     });
 
-    toast.success("Leader removed successfully!  ");
-  } catch (err) {
-    console.error("Delete error:", err);
-    toast.error("Failed to delete leader. Check if Backend API is correct.  ");
-  } finally {
-    setIsLoading(false);
-  }
-};
+    if (!result.isConfirmed) return;
+
+    try {
+      if (leaderId) {
+        setIsLoading(true);
+        await api.delete(`/api/admin/cms/leaders/${leaderId}`);
+      }
+
+      const updatedLeaders = data.leaders.filter((_, i) => i !== index);
+      setData((prev) => ({ ...prev, leaders: updatedLeaders }));
+
+      setChangedData((prev) => {
+        if (!prev.leaders) return prev;
+        const newChangedLeaders = [...prev.leaders];
+        newChangedLeaders.splice(index, 1);
+        return { ...prev, leaders: newChangedLeaders };
+      });
+
+      Swal.fire("Deleted!", "Leader removed successfully!", "success");
+    } catch (err) {
+      console.error("Delete error:", err);
+      Swal.fire("Error!", "Failed to delete leader.", "error");
+    } finally {
+      setIsLoading(false);
+    }
+  };
 
   const handleHeroImage = (file) => {
     if (!file) return;
-
     setFiles((prev) => ({ ...prev, hero: file }));
     setPreviews((prev) => ({ ...prev, hero: URL.createObjectURL(file) }));
-
-    setChangedData((prev) => ({
-      ...prev,
-      hero: { image: file.name }
-    }));
+    setChangedData((prev) => ({ ...prev, hero: { image: file.name } }));
   };
 
   const handleLeaderImage = (index, file) => {
     if (!file) return;
-
     const leader = data.leaders[index];
 
-    setFiles((prev) => ({
-      ...prev,
-      // 🔥 FIXED: Isko directly "image_0", "image_1" set kar diya taaki backend match kar sake
-      [`image_${index}`]: file 
-    }));
-
-    setPreviews((prev) => ({
-      ...prev,
-      [`leaders_${index}`]: URL.createObjectURL(file)
-    }));
+    setFiles((prev) => ({ ...prev, [`image_${index}`]: file }));
+    setPreviews((prev) => ({ ...prev, [`leaders_${index}`]: URL.createObjectURL(file) }));
 
     setChangedData((prev) => {
       const updated = { ...prev };
@@ -198,221 +179,229 @@ const removeLeader = async (index) => {
     try {
       setIsLoading(true);
       const formData = new FormData();
-
       const payloadToSend = { ...changedData };
       formData.append("data", JSON.stringify(payloadToSend));
 
-      // 🔥 FIXED: "image" ki jagah "hero" use karna zaroori hai backend ke liye
-      if (files.hero) {
-        formData.append("hero", files.hero); 
-      }
+      if (files.hero) formData.append("hero", files.hero); 
 
-      // 🔥 FIXED: "leader_image_" ki jagah "image_" use kiya kyunki backend "image_X" dhoondhta hai
       Object.keys(files).forEach((key) => {
-        if (key.startsWith("image_")) {
-          formData.append(key, files[key]);
-        }
+        if (key.startsWith("image_")) formData.append(key, files[key]);
       });
-
-      console.log("Files ready to upload:", files);
-      console.log("Data payload mapped:", payloadToSend);
 
       await api.post("/api/admin/cms/leaders", formData, {
         headers: { "Content-Type": "multipart/form-data" }
       });
 
-      toast.success("Leadership CMS Updated Successfully  ");
-
+      toast.success("Leadership CMS Updated Successfully 🚀");
       setFiles({});
       setPreviews({});
       setChangedData({});
       await fetchData(); 
-
     } catch (err) {
       console.error("Save error:", err.response?.data || err);
-      const message = err.response?.data?.message || "Failed to update CMS. Please try again.";
-      toast.error(message);
+      toast.error(err.response?.data?.message || "Failed to update CMS. Please try again.");
     } finally {
       setIsLoading(false);
     }
   };
 
-  const styles = {
-    container: { maxWidth: "900px", margin: "0 auto", padding: "20px", fontFamily: "sans-serif", color: "#333" },
-    title: { borderBottom: "2px solid #eee", paddingBottom: "10px", marginBottom: "20px" },
-    card: { backgroundColor: "#fff", border: "1px solid #ddd", borderRadius: "8px", padding: "20px", marginBottom: "24px", boxShadow: "0 2px 4px rgba(0,0,0,0.05)" },
-    subCard: { backgroundColor: "#fafafa", border: "1px solid #eee", borderRadius: "6px", padding: "16px", marginBottom: "16px", position: "relative" },
-    sectionTitle: { marginTop: 0, color: "#444", fontSize: "1.2rem", marginBottom: "15px" },
-    input: { width: "100%", padding: "10px", marginBottom: "12px", border: "1px solid #ccc", borderRadius: "4px", boxSizing: "border-box", fontSize: "1rem" },
-    select: { width: "100%", padding: "10px", marginBottom: "12px", border: "1px solid #ccc", borderRadius: "4px", backgroundColor: "#fff", fontSize: "1rem" },
-    imagePreview: { width: "150px", height: "150px", objectFit: "cover", borderRadius: "8px", marginBottom: "10px", display: "block", border: "1px solid #ddd" },
-    fileInput: { marginBottom: "15px", display: "block" },
-    quillWrapper: { backgroundColor: "#fff", marginBottom: "15px" },
-    btnPrimary: { backgroundColor: "#007BFF", color: "#fff", border: "none", padding: "12px 24px", fontSize: "1rem", borderRadius: "6px", cursor: "pointer", display: "inline-block", fontWeight: "bold" },
-    btnSecondary: { backgroundColor: "#28A745", color: "#fff", border: "none", padding: "10px 20px", fontSize: "1rem", borderRadius: "6px", cursor: "pointer", marginBottom: "20px" },
-    btnDanger: { position: "absolute", top: "16px", right: "16px", backgroundColor: "#DC3545", color: "#fff", border: "none", padding: "6px 12px", borderRadius: "4px", cursor: "pointer" },
-    flexGrid: { display: "grid", gridTemplateColumns: "1fr 1fr", gap: "12px" }
+  const toggleAccordion = (card) => {
+    setActiveCard((prev) => (prev === card ? "" : card));
   };
 
+  const filteredLeaders = data.leaders.filter((leader) => {
+    const matchesSearch = leader.name?.toLowerCase().includes(search.toLowerCase());
+    const matchesCategory = activeTab === "ALL" || leader.category === activeTab;
+    return matchesSearch && matchesCategory;
+  });
 
-const filteredLeaders = data.leaders.filter((leader) => {
-
-  const matchesSearch =
-    leader.name?.toLowerCase().includes(search.toLowerCase());
-
-  const matchesCategory =
-    activeTab === "ALL" || leader.category === activeTab;
-
-  return matchesSearch && matchesCategory;
-});
-
-  if (isLoading && !data.leaders.length) return <div style={styles.container}>Loading CMS Data...</div>;
+  if (isLoading && !data.leaders.length) return <div className="leader-loading-state">Loading CMS Data...</div>;
 
   return (
-    <div style={styles.container}>
-      <h1 style={styles.title}>Leaders CMS Configuration</h1>
-
-      <div style={styles.card}>
-        <h2 style={styles.sectionTitle}>Hero Section</h2>
-        {(previews.hero || data.hero.image) && (
-          <img 
-            src={previews.hero || getImageUrl(data.hero.image)} 
-            alt="Hero Preview" 
-            style={styles.imagePreview} 
-          />
-        )}
-        <input
-          type="file"
-          accept="image/*"
-          style={styles.fileInput}
-          onChange={(e) => handleHeroImage(e.target.files[0])}
-        />
+    <div className="leader-cms-container">
+      
+      <div className="leader-cms-header-bar">
+        <h1>Leaders Page Content</h1>
       </div>
 
-      <div style={styles.card}>
-        <h2 style={styles.sectionTitle}>Heading Content</h2>
-        <input
-          style={styles.input}
-          value={data.heading.title || ""}
-          onChange={(e) => handleHeadingChange("title", e.target.value)}
-          placeholder="Main Title (e.g. Leadership)"
-        />
-        <div style={styles.quillWrapper}>
-          <ReactQuill
-            value={data.heading.desc || ""}
-            onChange={(value) => handleHeadingChange("desc", value)}
-            placeholder="Description..."
-          />
+      {/* HERO SECTION */}
+      <div className="leader-cms-card">
+        <div className={`leader-card-heading ${activeCard === "hero" ? "active" : ""}`} onClick={() => toggleAccordion("hero")}>
+          <h2>
+            <svg className={`leader-accordion-icon ${activeCard === "hero" ? "rotated" : ""}`} width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round"><polyline points="9 18 15 12 9 6"></polyline></svg>
+            Hero Section
+          </h2>
+          <div className="leader-info-wrapper" onClick={(e) => e.stopPropagation()}>
+            <i className="leader-info-icon">i</i>
+            <span className="leader-tooltip-text">Main banner covering the leadership roster.</span>
+          </div>
+        </div>
+
+        <div className={`leader-accordion-content-wrapper ${activeCard === "hero" ? "active" : ""}`}>
+          <div className="leader-accordion-content">
+            <div className="leader-input-group">
+              <label className="leader-field-label">Hero Cover Image</label>
+              <div className="leader-media-upload-wrapper">
+                {(previews.hero || data.hero.image) && (
+                  <img src={previews.hero || getImageUrl(data.hero.image)} alt="Hero" className="leader-preview-img" />
+                )}
+                <input type="file" className="leader-file-input" accept="image/*" onChange={(e) => handleHeroImage(e.target.files[0])} />
+              </div>
+            </div>
+          </div>
         </div>
       </div>
 
-      <div style={styles.card}>
+      {/* HEADING SECTION */}
+      <div className="leader-cms-card">
+        <div className={`leader-card-heading ${activeCard === "heading" ? "active" : ""}`} onClick={() => toggleAccordion("heading")}>
+          <h2>
+            <svg className={`leader-accordion-icon ${activeCard === "heading" ? "rotated" : ""}`} width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round"><polyline points="9 18 15 12 9 6"></polyline></svg>
+            Heading Content
+          </h2>
+          <div className="leader-info-wrapper" onClick={(e) => e.stopPropagation()}>
+            <i className="leader-info-icon">i</i>
+            <span className="leader-tooltip-text">Primary text introducing the leadership board.</span>
+          </div>
+        </div>
 
-              {/* 🔍 SEARCH */}
-<input
-  type="text"
-  placeholder="Search by leader name..."
-  value={search}
-  onChange={(e) => setSearch(e.target.value)}
-  style={{
-    padding: "10px",
-    marginBottom: "15px",
-    width: "100%",
-    border: "1px solid #ccc",
-    borderRadius: "6px"
-  }}
-/>
-
-{/* 🔥 TABS */}
-<div className="leader-tabs">
-  <button
-    className={activeTab === "ALL" ? "active" : ""}
-    onClick={() => setActiveTab("ALL")}
-  >
-    All
-  </button>
-
-  {CATEGORY_OPTIONS.map((cat) => (
-    <button
-      key={cat.value}
-      className={activeTab === cat.value ? "active" : ""}
-      onClick={() => setActiveTab(cat.value)}
-    >
-      {cat.label}
-    </button>
-  ))}
-</div>
-
-        <h2 style={styles.sectionTitle}>Leaders Roster</h2>
-
-        
-        
-        {filteredLeaders.map((leader, i) => (
-          <div key={i} style={styles.subCard}>
-            <button style={styles.btnDanger} onClick={() => removeLeader(i)}>Remove</button>
-            
-            <h3 style={{ marginTop: 0, fontSize: "1rem", color: "#666" }}>Leader #{i + 1}</h3>
-
-            {(previews[`leaders_${i}`] || leader.image) && (
-              <img 
-                src={previews[`leaders_${i}`] || getImageUrl(leader.image)} 
-                alt="Leader" 
-                style={styles.imagePreview} 
-              />
-            )}
-            <input
-              type="file"
-              accept="image/*"
-              style={styles.fileInput}
-              onChange={(e) => handleLeaderImage(i, e.target.files[0])}
-            />
-
-            <div style={styles.flexGrid}>
+        <div className={`leader-accordion-content-wrapper ${activeCard === "heading" ? "active" : ""}`}>
+          <div className="leader-accordion-content">
+            <div className="leader-input-group">
+              <label className="leader-field-label">Main Title</label>
               <input
-                style={styles.input}
-                value={leader.name || ""}
-                onChange={(e) => handleLeaderChange(i, "name", e.target.value)}
-                placeholder="Full Name"
-              />
-              <input
-                style={styles.input}
-                value={leader.designation || ""}
-                onChange={(e) => handleLeaderChange(i, "designation", e.target.value)}
-                placeholder="Designation"
+                type="text"
+                className="leader-text-input"
+                value={data.heading.title || ""}
+                onChange={(e) => handleHeadingChange("title", e.target.value)}
+                placeholder="e.g. Leadership & Governance"
               />
             </div>
-
-            <select
-              style={styles.select}
-              value={leader.category || "MEMBER"}
-              onChange={(e) => handleLeaderChange(i, "category", e.target.value)}
-            >
-              {CATEGORY_OPTIONS.map((opt) => (
-                <option key={opt.value} value={opt.value}>
-                  {opt.label}
-                </option>
-              ))}
-            </select>
-
-            <div style={styles.quillWrapper}>
-              <ReactQuill
-                value={leader.desc || ""}
-                onChange={(value) => handleLeaderChange(i, "desc", value)}
-                placeholder="Leader bio / description..."
-              />
+            <div className="leader-input-group">
+              <label className="leader-field-label">Description Block</label>
+              <ReactQuill value={data.heading.desc || ""} onChange={(value) => handleHeadingChange("desc", value)} />
             </div>
           </div>
-        ))}
-
-        <button style={styles.btnSecondary} onClick={addLeader}>
-          ➕ Add New Leader
-        </button>
+        </div>
       </div>
 
+      {/* ROSTER SECTION */}
+      <div className="leader-cms-card">
+        <div className={`leader-card-heading ${activeCard === "roster" ? "active" : ""}`} onClick={() => toggleAccordion("roster")}>
+          <h2>
+            <svg className={`leader-accordion-icon ${activeCard === "roster" ? "rotated" : ""}`} width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round"><polyline points="9 18 15 12 9 6"></polyline></svg>
+            Leaders
+          </h2>
+          <div className="leader-info-wrapper" onClick={(e) => e.stopPropagation()}>
+            <i className="leader-info-icon">i</i>
+            <span className="leader-tooltip-text">Manage all board members and executives here.</span>
+          </div>
+        </div>
 
-      <div style={{ textAlign: "right" }}>
-        <button style={styles.btnPrimary} onClick={handleSave} disabled={isLoading}>
-          {isLoading ? "Saving..." : "Save All Changes"}
+        <div className={`leader-accordion-content-wrapper ${activeCard === "roster" ? "active" : ""}`}>
+          <div className="leader-accordion-content">
+            {/* SEARCH & TABS */}
+            <div className="leader-roster-controls">
+              <div className="leader-search-wrapper">
+                <span className="leader-search-icon"><i className="fas fa-search"></i></span>
+                <input
+                  type="text"
+                  className="leader-text-input"
+                  placeholder="Search by leader name..."
+                  value={search}
+                  onChange={(e) => setSearch(e.target.value)}
+                />
+              </div>
+
+              <div className="leader-tabs">
+                <button className={`leader-tab-btn ${activeTab === "ALL" ? "active" : ""}`} onClick={() => setActiveTab("ALL")}>All</button>
+                {CATEGORY_OPTIONS.map((cat) => (
+                  <button key={cat.value} className={`leader-tab-btn ${activeTab === cat.value ? "active" : ""}`} onClick={() => setActiveTab(cat.value)}>
+                    {cat.label}
+                  </button>
+                ))}
+              </div>
+            </div>
+
+            {/* LEADER LIST */}
+            {filteredLeaders.map((leader) => {
+              // Important Fix: Get the real index from the un-filtered array
+              const originalIndex = data.leaders.indexOf(leader);
+
+              return (
+                <div key={originalIndex} className="leader-cms-subcard">
+                  <button className="leader-remove-btn" onClick={() => removeLeader(originalIndex)}>✖ Remove</button>
+                  
+                  <h4 className="leader-subcard-title">Profile Data</h4>
+
+                  <div className="leader-input-group">
+                    <label className="leader-field-label">Profile Image</label>
+                    <div className="leader-media-upload-wrapper">
+                      {(previews[`leaders_${originalIndex}`] || leader.image) && (
+                        <img src={previews[`leaders_${originalIndex}`] || getImageUrl(leader.image)} alt="Profile" className="leader-preview-img leader-profile-preview" />
+                      )}
+                      <input type="file" className="leader-file-input" accept="image/*" onChange={(e) => handleLeaderImage(originalIndex, e.target.files[0])} />
+                    </div>
+                  </div>
+
+                  <div className="leader-grid-row">
+                    <div className="leader-input-group">
+                      <label className="leader-field-label">Full Name</label>
+                      <input
+                        type="text"
+                        className="leader-text-input"
+                        value={leader.name || ""}
+                        onChange={(e) => handleLeaderChange(originalIndex, "name", e.target.value)}
+                        placeholder="Enter full name"
+                      />
+                    </div>
+                    <div className="leader-input-group">
+                      <label className="leader-field-label">Designation</label>
+                      <input
+                        type="text"
+                        className="leader-text-input"
+                        value={leader.designation || ""}
+                        onChange={(e) => handleLeaderChange(originalIndex, "designation", e.target.value)}
+                        placeholder="e.g. Chief Executive Officer"
+                      />
+                    </div>
+                  </div>
+
+                  <div className="leader-input-group">
+                    <label className="leader-field-label">Board Category</label>
+                    <select
+                      className="leader-select-input"
+                      value={leader.category || "MEMBER"}
+                      onChange={(e) => handleLeaderChange(originalIndex, "category", e.target.value)}
+                    >
+                      {CATEGORY_OPTIONS.map((opt) => (
+                        <option key={opt.value} value={opt.value}>{opt.label}</option>
+                      ))}
+                    </select>
+                  </div>
+
+                  <div className="leader-input-group">
+                    <label className="leader-field-label">Biographical Information</label>
+                    <ReactQuill value={leader.desc || ""} onChange={(value) => handleLeaderChange(originalIndex, "desc", value)} />
+                  </div>
+                </div>
+              );
+            })}
+
+            {filteredLeaders.length === 0 && (
+              <div className="leader-empty-state">No leaders found matching your search.</div>
+            )}
+
+            <button className="leader-add-btn" onClick={addLeader}>
+              <span><i className="fa-solid fa-plus"></i></span> Add New Leader Profile
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <div className="leader-cms-footer-bar">
+        <button className="leader-save-btn leader-large" onClick={handleSave} disabled={isLoading}>
+          {isLoading ? "Saving Database..." : "Save All Changes"}
         </button>
       </div>
     </div>

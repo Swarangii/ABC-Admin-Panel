@@ -1,188 +1,489 @@
-.container {
-  padding: 25px;
-  background: #f5f7fa;
+/* Container & Theme */
+.bk-list-wrapper {
+  padding: 40px;
+  background-color: #f0fbff; /* Vibrant blue matching the reference */
   min-height: 100vh;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  color: #333;
 }
 
-/* Controls */
-.controls {
-  display: flex;
-  gap: 10px;
-  margin-bottom: 20px;
-}
-
-.controls input,
-.controls select {
-  padding: 8px;
-  border: 1px solid #ccc;
-  border-radius: 6px;
-}
-
-/* List */
-.list {
-  display: flex;
-  flex-direction: column;
-  gap: 15px;
-}
-
-/* Card */
-.card {
+/* Header & Button */
+.bk-list-header {
   display: flex;
   justify-content: space-between;
-  background: #fff;
-  padding: 15px;
-  border-radius: 10px;
-  box-shadow: 0 3px 10px rgba(0,0,0,0.08);
-  transition: 0.2s;
+  align-items: center;
+  margin-bottom: 30px;
+  color: rgb(36, 36, 36);
 }
 
-.card:hover {
-  transform: translateY(-3px);
-}
-
-/* Left */
-.card-left h3 {
+.bk-list-title {
   margin: 0;
+  font-size: 26px;
+  font-weight: 600;
 }
 
-.card-left p {
-  margin: 3px 0;
+.bk-list-btn-blue {
+  background: #ffffff;
+  color: #0088ce;
+  border: 2px solid #ffffff;
+  padding: 10px 20px;
+  border-radius: 8px;
+  font-weight: bold;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  transition: all 0.3s ease;
+}
+
+.bk-list-btn-blue:hover:not(:disabled) {
+  background: #e6f3ff;
+  color: #006bb3;
+}
+
+.bk-list-btn-blue:disabled {
+  background: #cccccc;
+  border-color: #cccccc;
+  color: #666;
+  cursor: not-allowed;
+}
+
+/* Floating Label Controls */
+.bk-list-controls-container {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 20px;
+  background: #ffffff;
+  padding: 25px 20px 20px 20px;
+  border-radius: 16px;
+  margin-bottom: 30px;
+  box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+}
+
+.bk-list-field-group {
+  position: relative;
+  flex: 1;
+  min-width: 240px;
+}
+
+.bk-list-field-group label {
+  position: absolute;
+  top: -10px;
+  left: 15px;
+  background: #ffffff;
+  padding: 0 6px;
+  font-size: 13px;
+  font-weight: 500;
   color: #555;
+  z-index: 2;
+  border-radius: 4px;
 }
 
-/* Right */
-.card-right {
-  text-align: right;
+.bk-list-input-container {
+  position: relative;
 }
 
-.card-right p {
-  margin: 5px 0;
-}
-
-/* Badge */
-.badge {
-  background: #3498db;
-  color: #fff;
-  padding: 5px 10px;
-  border-radius: 6px;
-  font-size: 12px;
-}
-
-/* Button */
-.card-right button {
-  margin-top: 8px;
-  background: #e74c3c;
-  color: #fff;
-  border: none;
-  padding: 6px 10px;
-  border-radius: 6px;
+.bk-list-input-container input,
+.bk-list-input-container select {
+  width: 100%;
+  padding: 14px 40px 14px 16px;
+  border: 1px solid #d1d5db;
+  border-radius: 12px;
+  background: transparent;
+  font-size: 15px;
+  color: #333;
+  outline: none;
+  appearance: none;
+  transition: border-color 0.2s;
   cursor: pointer;
 }
 
-.card-right button:hover {
-  background: #c0392b;
+.bk-list-input-container input:focus,
+.bk-list-input-container select:focus {
+  border-color: #0088ce;
+  border-width: 2px;
+  padding: 13px 39px 13px 15px; /* Offset the 2px border jump */
+}
+/* =========================
+   SELECT FIELD (UPGRADED)
+========================= */
+.bk-list-input-container select {
+  width: 100%;
+  padding: 14px 42px 14px 16px;
+  border: 1.5px solid #e5e7eb;
+  border-radius: 14px;
+  background: #ffffff;
+  font-size: 15px;
+  font-weight: 500;
+  color: #374151;
+  outline: none;
+  appearance: none;
+  cursor: pointer;
+
+  transition: all 0.25s ease;
 }
 
-/* States */
-.loading {
-  text-align: center;
+/* Hover */
+.bk-list-input-container select:hover {
+  border-color: #0088ce;
+  background: #f8fbff;
 }
 
-.empty {
-  text-align: center;
-  color: gray;
-}
-.container {
-  padding: 20px;
-  background: #f4f6f9;
+/* Focus (VERY IMPORTANT UX) */
+.bk-list-input-container select:focus {
+  border-color: #0088ce;
+  box-shadow: 0 0 0 3px rgba(0, 136, 206, 0.15);
+  background: #ffffff;
 }
 
-/* Controls */
-.controls {
+/* Dropdown icon animation */
+.bk-list-input-container select:focus + .bk-list-field-icon {
+  transform: translateY(-50%) rotate(180deg);
+  color: #0088ce;
+}
+
+/* =========================
+   OPTION STYLING (LIMITED BUT IMPROVED)
+========================= */
+.bk-list-input-container select option {
+  padding: 12px;
+  font-size: 14px;
+  background: #ffffff;
+  color: #374151;
+}
+
+/* Selected option */
+.bk-list-input-container select option:checked {
+  background: #0088ce;
+  color: #ffffff;
+  font-weight: 600;
+}
+
+/* Disabled option (future safe) */
+.bk-list-input-container select option:disabled {
+  color: #9ca3af;
+}
+
+/* =========================
+   SMOOTH MICRO INTERACTION
+========================= */
+.bk-list-input-container {
+  position: relative;
+  transition: all 0.2s ease;
+}
+
+/* subtle lift on focus */
+.bk-list-input-container:focus-within {
+  transform: translateY(-1px);
+}
+
+
+/* CUSTOM DROPDOWN UI */
+.bk-list-dropdown-wrapper {
+  position: relative;
+}
+
+.bk-list-custom-select {
+  padding: 14px 40px 14px 16px;
+  border: 1px solid #d1d5db;
+  border-radius: 14px;
+  background: #ffffff;
+  cursor: pointer;
   display: flex;
-  gap: 10px;
-  margin-bottom: 20px;
+  justify-content: space-between;
+  align-items: center;
 }
 
-.controls input,
-.controls select {
+.bk-list-dropdown {
+  position: absolute;
+  top: 110%;
+  left: 0;
+  width: 100%;
+  background: white;
+  border-radius: 14px;
+  box-shadow: 0 10px 25px rgba(0,0,0,0.12);
   padding: 8px;
-  border-radius: 6px;
-  border: 1px solid #ccc;
+  display: none;
+  z-index: 99999;
 }
 
-/* List */
-.list {
+.bk-list-dropdown.open {
+  display: block;
+}
+
+.bk-list-option {
+  padding: 12px;
+  border-radius: 10px;
+  cursor: pointer;
+  margin: 5px;
+}
+
+.bk-list-option:hover {
+  background: #f1f5f9;
+}
+
+.bk-list-option.active {
+  background: #0088ce;
+  color: white;
+}
+
+
+
+
+.bk-list-field-icon {
+  position: absolute;
+  right: 16px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: #9ca3af;
+  pointer-events: none;
+}
+
+/* Status Messages */
+.bk-list-status-msg {
+  text-align: center;
+  color: #374151;
+  font-size: 18px;
+  padding: 40px;
+}
+
+/* List Grid */
+.bk-list-grid {
   display: flex;
   flex-direction: column;
+  gap: 24px;
+}
+
+/* 🎟 Ticket Card */
+.bk-list-ticket-card {
+  background: #ffffff;
+  border-radius: 16px;
+  position: relative;
+  overflow: hidden;
+  /* box-shadow: 0 10px 25px rgba(0,0,0,0.15); */
+  transition: transform 0.2s;
+}
+
+.bk-list-ticket-card:hover {
+  transform: translateY(-4px);
+}
+
+.bk-list-ticket-top {
+  padding: 24px 30px;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+}
+
+.bk-list-col {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.bk-list-text-right {
+  text-align: right;
+  align-items: flex-end;
+}
+
+.bk-list-id {
+  margin: 0 0 5px 0;
+  font-size: 18px;
+  color: #111827;
+}
+
+.bk-list-text {
+  margin: 0;
+  color: #6b7280;
+  font-size: 14px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.bk-list-mt-2 {
+  margin-top: 10px;
+}
+
+.bk-list-badge {
+  padding: 6px 14px;
+  border-radius: 20px;
+  font-size: 12px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.bk-list-badge.confirmed { background: #dcfce7; color: #166534; }
+.bk-list-badge.pending { background: #fef9c3; color: #854d0e; }
+
+/* ✂ Perforated Divider Line */
+.bk-list-ticket-divider {
+  height: 2px;
+  background: repeating-linear-gradient(to right, transparent, transparent 8px, #e5e7eb 8px, #e5e7eb 16px);
+  margin: 0 20px;
+  position: relative;
+}
+
+.bk-list-ticket-divider::before,
+.bk-list-ticket-divider::after {
+  content: '';
+  position: absolute;
+  top: -15px; /* Centers the 30px circle on the 2px line */
+  width: 30px;
+  height: 30px;
+  background: #f0fbff; /* Matches outer body container exactly */
+  border-radius: 50%;
+  box-shadow: inset 0 2px 4px rgba(0,0,0,0.1);
+}
+
+.bk-list-ticket-divider::before { left: -35px; }
+.bk-list-ticket-divider::after { right: -35px; }
+
+/* Bottom Section */
+.bk-list-ticket-bottom {
+  padding: 24px 30px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: #ffffff;
+}
+
+.bk-list-details-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 40px;
+  flex: 1;
+}
+
+.bk-list-detail-item {
+  display: flex;
+  align-items: center;
   gap: 15px;
 }
 
-/* Card */
-.card {
-  display: flex;
-  justify-content: space-between;
+.bk-list-detail-icon {
+  width: 45px;
+  height: 45px;
   background: white;
-  padding: 15px;
-  border-radius: 10px;
-  box-shadow: 0 3px 10px rgba(0,0,0,0.08);
+  border: 1px solid #e5e7eb;
+  border-radius: 50%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  color: #5dacf1;
+  font-size: 18px;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.05);
 }
 
-/* Left */
-.left h3 {
-  margin: 0 0 5px;
-}
-
-.left p {
-  margin: 3px 0;
-}
-
-/* Right */
-.right {
-  text-align: right;
-}
-
-.right p {
-  margin: 5px 0;
-}
-
-/* Status */
-.status {
-  background: green;
-  color: white;
-  padding: 5px 10px;
-  border-radius: 6px;
+.bk-list-label {
   font-size: 12px;
+  color: #9ca3af;
+  text-transform: uppercase;
+  font-weight: 600;
+  letter-spacing: 0.5px;
+}
+
+.bk-list-val {
+  margin: 4px 0 0 0;
+  font-size: 15px;
+  font-weight: 600;
+  color: #374151;
+}
+
+.bk-list-price {
+  color: #2a3e29;
+  font-size: 18px;
+}
+
+/* QR Code */
+.bk-list-qr-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  padding-left: 30px;
+  border-left: 2px dashed #e5e7eb;
+}
+
+.bk-list-qr-container img {
+  width: 80px;
+  height: 80px;
+  border-radius: 8px;
+  padding: 4px;
+  background: white;
+  border: 1px solid #e5e7eb;
+}
+
+.bk-list-qr-container span {
+  font-size: 12px;
+  font-weight: 700;
+  color: #6b7280;
+  text-transform: uppercase;
 }
 
 /* Pagination */
-.pagination {
-  margin-top: 20px;
+.bk-list-pagination {
+  margin-top: 40px;
   display: flex;
   justify-content: center;
   gap: 8px;
-  flex-wrap: wrap;
 }
 
-.pagination button {
-  padding: 6px 12px;
+.bk-list-pagination button {
+  padding: 8px 16px;
   border: none;
-  background: #ddd;
-  border-radius: 6px;
+  background: rgba(255, 255, 255, 0.2);
+  color: #375b6d;
+  border: 1px solid #cae7f6;
+  border-radius: 8px;
   cursor: pointer;
+  font-weight: 600;
   transition: 0.2s;
+  display: flex;
+  align-items: center;
+  gap: 6px;
 }
 
-.pagination button:hover {
-  background: #bbb;
+.bk-list-pagination button:hover:not(:disabled) {
+  background: white;
+  color: #0088ce;
 }
 
-.pagination button.active {
-  background: #3498db;
-  color: white;
+.bk-list-pagination button.bk-list-active-page {
+  background: white;
+  color: #0088ce;
 }
 
-.pagination button:disabled {
-  background: #eee;
+.bk-list-pagination button:disabled {
+  opacity: 0.5;
   cursor: not-allowed;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .bk-list-ticket-top {
+    flex-direction: column;
+    gap: 15px;
+  }
+  .bk-list-text-right {
+    text-align: left;
+    align-items: flex-start;
+  }
+  .bk-list-ticket-bottom {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 20px;
+  }
+  .bk-list-details-grid {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+  .bk-list-qr-container {
+    padding-left: 0;
+    border-left: none;
+    border-top: 2px dashed #e5e7eb;
+    padding-top: 20px;
+    width: 100%;
+  }
 }

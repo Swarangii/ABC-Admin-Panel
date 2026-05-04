@@ -227,8 +227,6 @@
 //     </div>
 //   );
 // }
-
-
 import { useState, useEffect } from "react";
 import "./BookingCms.css";
 import ReactQuill from "react-quill";
@@ -237,21 +235,23 @@ import api from "../../services/api";
 import { deepMerge, fixImageUrls } from "../../utils/cmsHelpers";
 import { toast } from "react-toastify";
 
-
-
 export default function BookingCms() {
   // 1. Declare State First
   const [data, setData] = useState(null);
-const [loading, setLoading] = useState(true);
+  const [loading, setLoading] = useState(true);
   const [changedData, setChangedData] = useState({});
   const [files, setFiles] = useState({});
 
+  // NEW: Accordion States
+  const [activeCard, setActiveCard] = useState(0); // 0 = first main card open
+  const [activeSection, setActiveSection] = useState(-1); // -1 = all subcards closed initially
 
   const stripHtml = (html) => {
-  const div = document.createElement("div");
-  div.innerHTML = html;
-  return div.innerText;
-};
+    if (!html) return "";
+    const div = document.createElement("div");
+    div.innerHTML = html;
+    return div.innerText;
+  };
 
   // 2. Load Data
   useEffect(() => {
@@ -263,66 +263,61 @@ const [loading, setLoading] = useState(true);
       const res = await api.get("/api/admin/cms/booking");
       const backendData = res.data?.data || res.data || {};
 
-     let merged = {
-  title: backendData.title || "",
-  sections: backendData.sections || []
-};
+      let merged = {
+        title: backendData.title || "",
+        sections: backendData.sections || [],
+      };
 
-merged = fixImageUrls(merged);
-
-setData(merged);
-
+      merged = fixImageUrls(merged);
+      setData(merged);
     } catch (err) {
       console.error(err);
-    }
-    finally {
+    } finally {
       setLoading(false);
-    } 
+    }
   };
 
   // ===== HANDLERS =====
 
   const handleChange = (field, value) => {
-    setData(prev => ({ ...prev, [field]: value }));
-    setChangedData(prev => ({ ...prev, [field]: value }));
+    setData((prev) => ({ ...prev, [field]: value }));
+    setChangedData((prev) => ({ ...prev, [field]: value }));
   };
 
   const handleSection = (i, field, value) => {
-    //   Fix: Use prev.sections instead of data.sections
-    setData(prev => {
+    setData((prev) => {
       const updated = [...prev.sections];
       updated[i] = { ...updated[i], [field]: value };
       return { ...prev, sections: updated };
     });
 
-    setChangedData(prev => {
+    setChangedData((prev) => {
       const updatedChanged = [...(prev.sections || [])];
       if (!updatedChanged[i]) updatedChanged[i] = {};
-      
+
       updatedChanged[i][field] = value;
       return { ...prev, sections: updatedChanged };
     });
   };
 
   const handleImage = (i, file) => {
-    setFiles(prev => ({
+    setFiles((prev) => ({
       ...prev,
-      [`sections_${i}`]: file
+      [`sections_${i}`]: file,
     }));
 
     const url = URL.createObjectURL(file);
 
-    //   Fix: Use prev.sections
-    setData(prev => {
+    setData((prev) => {
       const updated = [...prev.sections];
       updated[i] = { ...updated[i], image: url };
       return { ...prev, sections: updated };
     });
 
-    setChangedData(prev => {
+    setChangedData((prev) => {
       const updatedChanged = [...(prev.sections || [])];
       if (!updatedChanged[i]) updatedChanged[i] = {};
-      
+
       updatedChanged[i].image = `sections_${i}`;
       return { ...prev, sections: updatedChanged };
     });
@@ -333,14 +328,19 @@ setData(merged);
       name: "New Section",
       image: "",
       desc: "",
-      button: "BOOK NOW"
+      button: "BOOK NOW",
     };
 
-    setData(prev => ({ ...prev, sections: [...prev.sections, newItem] }));
-  setChangedData(prev => ({
-  ...prev,
-  sections: [...(prev.sections || []), {}]
-}));
+    setData((prev) => ({ ...prev, sections: [...prev.sections, newItem] }));
+    setChangedData((prev) => ({
+      ...prev,
+      sections: [...(prev.sections || []), {}],
+    }));
+    
+    // Automatically open the newly created section subcard
+    if (data && data.sections) {
+      setActiveSection(data.sections.length);
+    }
   };
 
   const handleSave = async () => {
@@ -354,73 +354,153 @@ setData(merged);
 
       await api.post("/api/admin/cms/booking", formData);
 
-await fetchData(); // 🔥 ADD THIS LINE
+      await fetchData(); 
 
-toast.success("Updated  ");
+      toast.success("Booking CMS updated successfully!");
 
-setChangedData({});
-setFiles({});
+      setChangedData({});
+      setFiles({});
     } catch (err) {
       console.error(err);
+      toast.error("Failed to save changes.");
     }
   };
-if (loading) return <div>Loading...</div>;
-if (!data) return null;
-  return (
-    <div className="cms-container">
-      <h1>Booking CMS</h1>
 
-      <div className="cms-card">
-        <h2>Page Title</h2>
-        <ReactQuill
-          value={data.title || ""}
-          onChange={(value) => handleChange("title", value)}
-        />
+  if (loading) return <div className="booking-loading-state">Loading Booking Data...</div>;
+  if (!data) return null;
+
+  return (
+    <div className="booking-cms-container">
+      
+      <div className="booking-cms-header-bar">
+        <h1>Booking Content</h1>
       </div>
 
-      <div className="cms-card">
-        <h2>Booking Sections</h2>
+      {/* PAGE TITLE SECTION */}
+      <div className={`booking-cms-card ${activeCard === 0 ? "active" : ""}`}>
+        <div 
+          className="booking-card-heading booking-accordion-header"
+          onClick={() => setActiveCard(activeCard === 0 ? -1 : 0)}
+        >
+          <h2>
+            <i className="fa-solid fa-chevron-right booking-accordion-icon"></i>
+            Page Header
+          </h2>
+          <div className="booking-info-wrapper" onClick={(e) => e.stopPropagation()}>
+            <i className="booking-info-icon">i</i>
+            <span className="booking-tooltip-text">Main title displayed at the top of the Booking page.</span>
+          </div>
+        </div>
 
-        {data.sections.map((s, i) => (
-          <div key={i} className="cms-subcard">
-            <h3>{stripHtml(s.name) || `Section ${i + 1}`}</h3>
-
-            {s.image && <img src={s.image} className="preview-img" alt="section preview" />}
-
-            <input
-              type="file"
-              accept="image/*"
-              onChange={(e) => handleImage(i, e.target.files[0])}
-            />
-
+        <div className={`booking-accordion-content ${activeCard === 0 ? "open" : ""}`}>
+          <div className="booking-input-group">
+            <label className="booking-field-label">Main Page Title</label>
             <ReactQuill
-              value={s.name || ""}
-              onChange={(value) => handleSection(i, "name", value)}
-              placeholder="Section Name"
-            />
-
-            <ReactQuill
-              value={s.desc || ""}
-              onChange={(value) => handleSection(i, "desc", value)}
-              placeholder="Description"
-            />
-
-            <ReactQuill
-              value={s.button || ""}
-              onChange={(value) => handleSection(i, "button", value)}
-              placeholder="Button Text"
+              value={data.title || ""}
+              onChange={(value) => handleChange("title", value)}
+              placeholder="e.g. Booking Facilities"
             />
           </div>
-        ))}
-
-        <button className="add-btn" onClick={addSection}>
-          + Add Section
-        </button>
+        </div>
       </div>
 
-      <button className="save-btn" onClick={handleSave}>
-        Save Changes
-      </button>
+      {/* BOOKING SECTIONS */}
+      <div className={`booking-cms-card ${activeCard === 1 ? "active" : ""}`}>
+        <div 
+          className="booking-card-heading booking-accordion-header"
+          onClick={() => setActiveCard(activeCard === 1 ? -1 : 1)}
+        >
+          <h2>
+            <i className="fa-solid fa-chevron-right booking-accordion-icon"></i>
+            Booking Sections / Facilities
+          </h2>
+          <div className="booking-info-wrapper" onClick={(e) => e.stopPropagation()}>
+            <i className="booking-info-icon">i</i>
+            <span className="booking-tooltip-text">Manage the individual facilities available for booking.</span>
+          </div>
+        </div>
+
+        <div className={`booking-accordion-content ${activeCard === 1 ? "open" : ""}`}>
+          {data.sections.map((s, i) => (
+            <div key={i} className={`booking-cms-subcard ${activeSection === i ? "active" : ""}`}>
+              
+              {/* SUBCARD ACCORDION HEADER */}
+              <div 
+                className="booking-accordion-header"
+                onClick={() => setActiveSection(activeSection === i ? -1 : i)}
+              >
+                <h4 className="booking-subcard-title">
+                  <i className="fa-solid fa-chevron-right booking-accordion-icon"></i>
+                  {stripHtml(s.name) || `Facility #${i + 1}`}
+                </h4>
+              </div>
+
+              {/* SUBCARD ACCORDION CONTENT */}
+              <div className={`booking-accordion-content ${activeSection === i ? "open" : ""}`}>
+                {/* IMAGE UPLOAD */}
+                <div className="booking-input-group">
+                  <label className="booking-field-label">Facility Cover Image</label>
+                  <div className="booking-media-upload-wrapper">
+                    {s.image ? (
+                      <img src={s.image} className="booking-preview-img" alt="section preview" />
+                    ) : (
+                      <div className="booking-placeholder-img">No Image</div>
+                    )}
+                    <input
+                      type="file"
+                      className="booking-file-input"
+                      accept="image/*"
+                      onChange={(e) => handleImage(i, e.target.files[0])}
+                    />
+                  </div>
+                </div>
+
+                {/* TEXT FIELDS */}
+                <div className="booking-grid-row">
+                  <div className="booking-input-group">
+                    <label className="booking-field-label">Facility Name</label>
+                    <ReactQuill
+                      value={s.name || ""}
+                      onChange={(value) => handleSection(i, "name", value)}
+                      placeholder="e.g. Theatre, Classroom..."
+                    />
+                  </div>
+
+                  <div className="booking-input-group">
+                    <label className="booking-field-label">Button Text</label>
+                    <ReactQuill
+                      value={s.button || ""}
+                      onChange={(value) => handleSection(i, "button", value)}
+                      placeholder="e.g. BOOK NOW"
+                    />
+                  </div>
+                </div>
+
+                <div className="booking-input-group">
+                  <label className="booking-field-label">Facility Description</label>
+                  <ReactQuill
+                    value={s.desc || ""}
+                    onChange={(value) => handleSection(i, "desc", value)}
+                    placeholder="Describe the facility..."
+                  />
+                </div>
+              </div>
+            </div>
+          ))}
+
+          <button className="booking-add-btn" onClick={addSection}>
+            <span><i className="fa-solid fa-plus"></i></span> Add New Booking Section
+          </button>
+        </div>
+      </div>
+
+      {/* BOTTOM SAVE BAR */}
+      <div className="booking-cms-footer-bar">
+        <button className="booking-save-btn booking-large" onClick={handleSave}>
+          Save All Changes
+        </button>
+      </div>
+      
     </div>
   );
 }

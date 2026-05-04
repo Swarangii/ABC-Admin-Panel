@@ -1,49 +1,429 @@
-.cms-container {
-  padding: 30px;
-  background: #f4f7fb;
+/* BASE CONTAINER */
+.fb-cms-container {
+  padding: 40px;
+  background: #f0f4f8; 
+  min-height: 100vh;
+  font-family: 'Inter', system-ui, -apple-system, sans-serif;
+  color: #334155;
+  max-width: 1200px;
+  margin: 0 auto;
 }
 
-.cms-card {
-  background: #fff;
-  padding: 20px;
+/* LOADING STATE */
+.fb-loading-state {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 50vh;
+  font-size: 18px;
+  font-weight: 600;
+  color: #64748b;
+}
+
+/* HEADER BAR */
+.fb-cms-header-bar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 30px;
+  padding-bottom: 20px;
+  border-bottom: 2px solid #e2e8f0;
+}
+
+.fb-cms-header-bar h1 {
+  font-size: 28px;
+  font-weight: 700;
+  color: #0f172a;
+  margin: 0;
+}
+
+/* CARDS */
+.fb-cms-card {
+  background: #ffffff;
+  padding: 30px;
+  margin-bottom: 30px;
+  border-radius: 16px;
+  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05), 0 2px 4px -1px rgba(0, 0, 0, 0.03);
+  border: 1px solid #f1f5f9;
+  transition: box-shadow 0.3s ease;
+}
+
+.fb-cms-card:hover {
+  box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.08), 0 4px 6px -2px rgba(0, 0, 0, 0.04);
+}
+
+/* CARD HEADINGS & TOOLTIP */
+.fb-card-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 24px;
+  padding-bottom: 16px;
+  border-bottom: 1px solid #e2e8f0;
+}
+
+.fb-card-heading h2 {
+  font-size: 20px;
+  font-weight: 600;
+  color: #1e293b;
+  margin: 0;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.fb-card-heading h2::before {
+  content: '';
+  display: inline-block;
+  width: 6px;
+  height: 20px;
+  background: #3b82f6; 
+  border-radius: 4px;
+}
+
+.fb-info-wrapper {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.fb-info-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 26px;
+  height: 26px;
+  background-color: #f1f5f9;
+  color: #64748b;
+  border-radius: 50%;
+  font-size: 14px;
+  font-style: italic;
+  font-weight: 700;
+  font-family: serif; 
+  cursor: help;
+  transition: all 0.2s ease;
+  border: 1px solid #cbd5e1;
+}
+
+.fb-info-wrapper:hover .fb-info-icon {
+  background-color: #3b82f6;
+  color: #ffffff;
+  border-color: #3b82f6;
+}
+
+.fb-tooltip-text {
+  position: absolute;
+  right: 0;
+  top: 140%;
+  background-color: #1e293b;
+  color: #f8fafc;
+  padding: 8px 14px;
+  border-radius: 8px;
+  font-size: 13px;
+  font-weight: 500;
+  white-space: nowrap;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(-5px);
+  transition: all 0.2s ease;
+  z-index: 10;
+}
+
+.fb-tooltip-text::after {
+  content: '';
+  position: absolute;
+  top: -4px;
+  right: 10px;
+  width: 10px;
+  height: 10px;
+  background-color: #1e293b;
+  transform: rotate(45deg);
+}
+
+.fb-info-wrapper:hover .fb-tooltip-text {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0);
+}
+
+/* SUB CARDS (Arrays) */
+.fb-cms-subcard {
+  background: #f8fafc;
+  padding: 24px;
   margin-bottom: 20px;
   border-radius: 12px;
+  border: 1px solid #e2e8f0;
 }
 
-.cms-subcard {
-  background: #f9fafb;
-  padding: 15px;
-  margin-top: 10px;
-  border-radius: 10px;
+.fb-subcard-title {
+  font-size: 14px;
+  font-weight: 700;
+  color: #475569;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  margin-bottom: 20px;
+  padding-bottom: 8px;
+  border-bottom: 1px dashed #cbd5e1;
 }
 
-.preview-img {
-  width: 120px;
-  height: 120px;
-  object-fit: cover;
-  margin-bottom: 10px;
-  border-radius: 8px;
+/* FORM GROUPS & LABELS */
+.fb-input-group {
+  margin-bottom: 24px;
 }
 
-.cms-card input {
+.fb-grid-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+}
+
+.fb-field-label {
+  display: block;
+  font-size: 13px;
+  font-weight: 600;
+  color: #475569;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  margin-bottom: 8px;
+}
+
+/* STANDARD INPUTS (Includes DatePicker) */
+.fb-text-input {
   width: 100%;
-  margin-bottom: 10px;
-  padding: 8px;
+  padding: 12px;
+  border-radius: 8px;
+  border: 1px solid #cbd5e1;
+  font-size: 15px;
+  color: #334155;
+  outline: none;
+  background: #ffffff;
+  transition: border-color 0.2s;
+  box-sizing: border-box;
 }
 
-.add-btn {
-  background: #10b981;
-  color: white;
-  padding: 8px 15px;
-  border: none;
+.fb-text-input:focus {
+  border-color: #3b82f6;
+  box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.1);
+}
+
+/* OVERRIDING REACT-QUILL */
+.quill {
+  background: #ffffff;
+}
+
+.quill .ql-toolbar {
+  border-top-left-radius: 8px;
+  border-top-right-radius: 8px;
+  border-color: #cbd5e1 !important;
+  background: #f1f5f9;
+}
+
+.quill .ql-container {
+  border-bottom-left-radius: 8px;
+  border-bottom-right-radius: 8px;
+  border-color: #cbd5e1 !important;
+  min-height: 100px;
+  font-size: 15px;
+  font-family: inherit;
+}
+
+/* MEDIA UPLOAD WRAPPER */
+.fb-media-upload-wrapper {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  background: #f8fafc;
+  padding: 16px;
+  border-radius: 8px;
+  border: 1px dashed #cbd5e1;
+}
+
+.fb-preview-img {
+  width: 140px;
+  height: 100px;
+  object-fit: cover;
+  border-radius: 8px;
+  box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+  background: #e2e8f0;
+}
+
+.fb-file-input {
+  flex: 1;
+  font-size: 14px;
+  color: #475569;
+  cursor: pointer;
+}
+
+.fb-file-input::file-selector-button {
+  padding: 8px 16px;
   border-radius: 6px;
+  border: none;
+  background: #e2e8f0;
+  color: #334155;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background 0.2s;
+  margin-right: 12px;
+}
+
+.fb-file-input::file-selector-button:hover {
+  background: #cbd5e1;
+}
+
+/* BUTTONS */
+.fb-save-btn {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 12px 24px;
+  background: linear-gradient(135deg, #3b82f6 0%, #2563eb 100%);
+  border: none;
+  color: white;
+  border-radius: 8px;
+  cursor: pointer;
+  font-weight: 600;
+  font-size: 15px;
+  box-shadow: 0 4px 10px rgba(37, 99, 235, 0.2);
+  transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.fb-save-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 15px rgba(37, 99, 235, 0.35);
+  background: linear-gradient(135deg, #2563eb 0%, #1d4ed8 100%);
+}
+
+.fb-save-btn:active {
+  transform: translateY(0);
+  box-shadow: 0 2px 4px rgba(37, 99, 235, 0.2);
+}
+
+.fb-save-btn.fb-large {
+  width: auto;
+  justify-content: center;
+  padding: 16px;
+  font-size: 16px;
+}
+
+.fb-add-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  width: auto;
+  background: #ecfdf5;
+  color: #10b981;
+  border: 1px dashed #34d399;
+  padding: 16px;
+  border-radius: 12px;
+  font-size: 15px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.2s;
   margin-top: 10px;
 }
 
-.save-btn {
-  background: #3aaeed;
-  color: white;
-  padding: 10px 20px;
-  border: none;
-  border-radius: 8px;
+.fb-add-btn:hover {
+  background: #10b981;
+  color: #ffffff;
+  border-color: #10b981;
+  box-shadow: 0 4px 12px rgba(16, 185, 129, 0.2);
+}
+
+.fb-add-btn:active {
+  transform: scale(0.98);
+}
+
+.fb-cms-footer-bar {
+  margin-top: 40px;
+  padding-top: 20px;
+  border-top: 2px solid #e2e8f0;
+}
+
+@media (max-width: 768px) {
+  .fb-grid-row {
+    grid-template-columns: 1fr;
+    gap: 0;
+  }
+}
+
+/* ==================================================== */
+/* --- NEW ACCORDION FUNCTIONALITY STYLES ADDED BELOW --- */
+/* ==================================================== */
+
+/* Accordion Wrapper adjustments */
+.fb-accordion-wrapper {
+  transition: all 0.3s ease;
+}
+
+/* Accordion Header */
+.fb-accordion-header {
+  cursor: pointer;
+  user-select: none;
+}
+
+/* Adjust your existing title class inside the accordion to be flexible */
+.fb-accordion-header .fb-subcard-title {
+  display: flex;
+  align-items: center;
+  margin-bottom: 0;
+  border-bottom: none;
+  padding-bottom: 0;
+  transition: color 0.2s ease;
+}
+
+/* Add padding back ONLY when the accordion is open */
+.fb-accordion-wrapper.active .fb-subcard-title {
+  margin-bottom: 20px;
+  padding-bottom: 8px;
+  border-bottom: 1px dashed #cbd5e1;
+}
+
+/* Hover text color for interactivity */
+.fb-accordion-header:hover .fb-subcard-title {
+  color: #3b82f6;
+}
+
+/* Accordion Icon with smooth rotations */
+.fb-accordion-icon {
+  margin-right: 12px;
+  font-size: 13px;
+  transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1), color 0.2s;
+  color: #64748b;
+}
+
+/* Slight 'wag' rotate on hover when closed */
+.fb-accordion-header:not(.active):hover .fb-accordion-icon {
+  transform: rotate(30deg);
+  color: #3b82f6;
+}
+
+/* Rotate fully downward when active */
+.fb-accordion-wrapper.active .fb-accordion-icon {
+  transform: rotate(90deg);
+  color: #3b82f6;
+}
+
+/* Content hiding/showing */
+.fb-accordion-content {
+  display: none;
+  animation: fadeInAccordion 0.3s ease-in-out;
+}
+
+.fb-accordion-content.open {
+  display: block;
+}
+
+/* Smooth fade-in for the elements when expanded */
+@keyframes fadeInAccordion {
+  from { 
+    opacity: 0; 
+    transform: translateY(-8px); 
+  }
+  to { 
+    opacity: 1; 
+    transform: translateY(0); 
+  }
 }

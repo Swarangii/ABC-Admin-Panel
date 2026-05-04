@@ -53,8 +53,8 @@ const menuData = [
     ]
   },
   // { title: "Shows", path: "/admin/shows", icon: "fa-ticket" },
-  { title: "Inquiries", path: "/admin/inquiries", icon: "fa-ticket" },
-  { title: "MediaEnquiries", path: "/admin/MediaEnquiries", icon: "fa-ticket" }
+  { title: "Inquiries", path: "/admin/inquiries", icon: "fa-comments" },
+  { title: "MediaEnquiries", path: "/admin/MediaEnquiries", icon: "fa-film" }
 
 
 ];
@@ -139,9 +139,9 @@ export default function Sidebar({ open, setOpen }) {
       <div className="top">
         <h2>{open ? "CMS Panel" : "CP"}</h2>
 
-        <button onClick={() => setOpen(!open)}>
+        <button className="sidebar-btn"  onClick={() => setOpen(!open)}>
           <i
-            className={`fa-solid ${
+            className={`sidebar-button  fa-solid  ${
               open ? "fa-chevron-left" : "fa-chevron-right"
             }`}
           ></i>
